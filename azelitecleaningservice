@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Elite Cleaning Services offers detailed white-glove deep cleaning for homes in the West Valley of Arizona." />
+  <title>Elite Cleaning Services | White-Glove Deep Cleaning</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #9f2633;
+      --red-dark: #7f1825;
+      --rose: #d8a9ad;
+      --blush: #f4e9e8;
+      --cream: #fbf8f4;
+      --taupe: #b7aaa2;
+      --charcoal: #302a29;
+      --white: #ffffff;
+      --line: rgba(48, 42, 41, 0.12);
+      --shadow: 0 24px 70px rgba(86, 47, 49, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--charcoal);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: clamp(3.1rem, 7vw, 6.8rem);
+      letter-spacing: -0.045em;
+      max-width: 940px;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.2vw, 4rem);
+      letter-spacing: -0.03em;
+    }
+
+    p {
+      color: #665d59;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 12px 30px rgba(159, 38, 51, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border-color: rgba(159, 38, 51, 0.35);
+      color: var(--red);
+      background: rgba(255,255,255,0.65);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      border-color: var(--red);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 248, 244, 0.9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 10px 24px rgba(159,38,51,.18);
+    }
+
+    .logo-mark svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      color: var(--red-dark);
+      line-height: 1;
+    }
+
+    .brand-copy span {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7b6f69;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a:not(.btn):hover {
+      color: var(--red);
+    }
+
+    .hero {
+      min-height: 760px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(251,248,244,.98) 0%, rgba(251,248,244,.88) 46%, rgba(251,248,244,.18) 100%),
+        url("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(216,169,173,.18), transparent 34%),
+        linear-gradient(to top, rgba(159,38,51,.08), transparent 32%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      padding: 95px 0;
+    }
+
+    .hero-copy {
+      max-width: 860px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+      display: block;
+    }
+
+    .hero-quote {
+      margin-top: 26px;
+      max-width: 680px;
+      padding-left: 22px;
+      border-left: 3px solid var(--rose);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      color: #514846;
+      font-style: italic;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(159,38,51,.12);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: #6b5d5a;
+      font-size: .88rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .intro {
+      padding: 105px 0;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .image-card {
+      position: relative;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 620px;
+      object-fit: cover;
+      border-radius: 180px 180px 26px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .floating-note {
+      position: absolute;
+      right: -25px;
+      bottom: 36px;
+      width: 220px;
+      padding: 22px;
+      border-radius: 22px;
+      color: white;
+      background: var(--red);
+      box-shadow: var(--shadow);
+    }
+
+    .floating-note strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+    }
+
+    .section-copy p {
+      margin-top: 22px;
+      font-size: 1.04rem;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.58);
+    }
+
+    .check i {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--red);
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    .services {
+      padding: 100px 0;
+      background: #f1ebe6;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading p {
+      max-width: 490px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 32px;
+      min-height: 310px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(159,38,51,.09);
+      transition: 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      background: var(--white);
+      box-shadow: 0 20px 40px rgba(84,61,61,.09);
+    }
+
+    .service-number {
+      color: var(--rose);
+      font-family: "Playfair Display", serif;
+      font-size: 2.4rem;
+    }
+
+    .service-card h3 {
+      margin-top: 26px;
+      font-size: 1.7rem;
+    }
+
+    .service-card p {
+      margin-top: 14px;
+    }
+
+    .details {
+      padding: 105px 0;
+    }
+
+    .details-band {
+      position: relative;
+      overflow: hidden;
+      padding: 64px;
+      border-radius: 34px;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .details-band::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      top: -110px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 60px rgba(255,255,255,.04), 0 0 0 120px rgba(255,255,255,.03);
+    }
+
+    .details-band h2,
+    .details-band p {
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+
+    .details-band p {
+      max-width: 700px;
+      margin-top: 18px;
+      color: rgba(255,255,255,.82);
+    }
+
+    .details-list {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .details-list div {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.32);
+      font-weight: 600;
+    }
+
+    .testimonial {
+      padding: 10px 0 110px;
+    }
+
+    .quote-card {
+      text-align: center;
+      padding: 70px 28px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quote-card blockquote {
+      max-width: 900px;
+      margin: auto;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.7rem, 3vw, 3rem);
+      color: #483f3d;
+    }
+
+    .quote-card cite {
+      display: block;
+      margin-top: 24px;
+      font-style: normal;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .cta {
+      padding: 90px 0;
+      background: var(--blush);
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 38px;
+    }
+
+    .cta h2 {
+      max-width: 720px;
+    }
+
+    footer {
+      padding: 44px 0;
+      background: #2f2928;
+      color: white;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: center;
+    }
+
+    footer p {
+      color: rgba(255,255,255,.63);
+      font-size: .88rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 1.7rem;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        position: absolute;
+        top: 84px;
+        left: 20px;
+        right: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px;
+        border-radius: 20px;
+        background: var(--cream);
+        box-shadow: var(--shadow);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .section-grid,
+      .service-grid,
+      .details-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-grid {
+        gap: 48px;
+      }
+
+      .image-card img {
+        height: 520px;
+      }
+
+      .section-heading,
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .brand-copy strong {
+        font-size: 1.05rem;
+      }
+
+      .brand-copy span {
+        font-size: .55rem;
+      }
+
+      .hero,
+      .hero-inner {
+        min-height: 690px;
+      }
+
+      .hero {
+        background:
+          linear-gradient(rgba(251,248,244,.90), rgba(251,248,244,.93)),
+          url("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80") center/cover;
+      }
+
+      h1 {
+        font-size: 3.15rem;
+      }
+
+      .section-grid,
+      .service-grid,
+      .details-list,
+      .check-list {
+        grid-template-columns: 1fr;
+      }
+
+      .intro,
+      .services,
+      .details {
+        padding: 76px 0;
+      }
+
+      .image-card img {
+        height: 460px;
+        border-radius: 120px 120px 24px 24px;
+      }
+
+      .floating-note {
+        right: 12px;
+      }
+
+      .details-band {
+        padding: 40px 24px;
+      }
+
+      .cta {
+        padding: 72px 0;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Elite Cleaning Services home">
+        <span class="logo-mark" aria-hidden="true">
+          <!-- White glove logo -->
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M20 49c-3.8-4.5-6-9.6-6-15V17.5c0-2 1.6-3.5 3.5-3.5S21 15.5 21 17.5V29h1V10.5C22 8.6 23.6 7 25.5 7S29 8.6 29 10.5V28h1V8.5C30 6.6 31.6 5 33.5 5S37 6.6 37 8.5V28h1V12.5c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5V31l3.7-4.5c1.7-2 4.7-2.3 6.7-.6 1.8 1.5 2.3 4.1 1 6.1L48 45c-3.6 5.5-9.8 9-16.4 9H29c-3.5 0-6.8-1.8-9-5Z" fill="white"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Elite Cleaning Services</strong>
+          <span>White-glove deep cleaning</span>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#details">What We Clean</a>
+        <a href="#contact" class="btn btn-primary">Request an Estimate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Detailed care for beautifully kept homes</span>
+          <h1>The White-Glove <span>Deep Cleaning Specialists</span></h1>
+          <p class="hero-quote">“We clean the areas most companies overlook.”</p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Get Your Free Estimate</a>
+            <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="badge">Baseboards & trim</span>
+            <span class="badge">Blinds & shutters</span>
+            <span class="badge">Ceiling fans</span>
+            <span class="badge">Detailed kitchens & baths</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="container section-grid">
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85" alt="Professional cleaner carefully wiping a surface" />
+          <div class="floating-note">
+            <strong>Detail matters.</strong>
+            Every corner receives the care it deserves.
+          </div>
+        </div>
+
+        <div class="section-copy">
+          <span class="eyebrow">A higher standard of clean</span>
+          <h2>Thoughtful, detailed cleaning with an elegant finish.</h2>
+          <p>
+            We specialize in deep cleaning the small details that make a home feel truly refreshed.
+            From dust hidden above eye level to buildup along baseboards, our team brings precision,
+            consistency, and care into every room.
+          </p>
+
+          <div class="check-list">
+            <div class="check"><i>✓</i><span>Reliable, professional service</span></div>
+            <div class="check"><i>✓</i><span>Customized cleaning plans</span></div>
+            <div class="check"><i>✓</i><span>Attention to overlooked areas</span></div>
+            <div class="check"><i>✓</i><span>Respectful care for your home</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Signature services</span>
+            <h2>Beautifully clean, from top to bottom.</h2>
+          </div>
+          <p>
+            Select the level of care your home needs. Each service can be tailored to your space,
+            priorities, and schedule.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <h3>White-Glove Deep Clean</h3>
+            <p>
+              A meticulous reset for kitchens, bathrooms, bedrooms, living areas, fixtures,
+              baseboards, blinds, fans, and more.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <h3>Recurring Home Care</h3>
+            <p>
+              Consistent weekly, biweekly, or monthly cleaning designed to maintain the polished
+              results of your initial deep clean.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <h3>Move-In / Move-Out</h3>
+            <p>
+              A detailed clean for empty homes, rentals, and transitions, including cabinets,
+              appliances, shelving, and high-touch areas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="container">
+        <div class="details-band">
+          <h2>We notice what others miss.</h2>
+          <p>
+            Our detail-focused process goes beyond visible surfaces to address the areas that quietly
+            collect dust, fingerprints, buildup, and grime.
+          </p>
+
+          <div class="details-list">
+            <div>Baseboards & door frames</div>
+            <div>Blinds, shutters & sills</div>
+            <div>Fans, vents & light fixtures</div>
+            <div>Cabinet fronts & hardware</div>
+            <div>Bathroom detailing</div>
+            <div>Kitchen grease buildup</div>
+            <div>Under furniture edges</div>
+            <div>High-touch surfaces</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial">
+      <div class="container quote-card">
+        <blockquote>
+          “The difference is in the details. Our home did not just look clean—it felt completely renewed.”
+        </blockquote>
+        <cite>— A happy Elite Cleaning Services client</cite>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container cta-inner">
+        <div>
+          <span class="eyebrow">Let us care for your home</span>
+          <h2>Ready for a deeper, more detailed clean?</h2>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@elitecleaningservices.com?subject=Free%20Cleaning%20Estimate">
+          Request a Free Estimate
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M20 49c-3.8-4.5-6-9.6-6-15V17.5c0-2 1.6-3.5 3.5-3.5S21 15.5 21 17.5V29h1V10.5C22 8.6 23.6 7 25.5 7S29 8.6 29 10.5V28h1V8.5C30 6.6 31.6 5 33.5 5S37 6.6 37 8.5V28h1V12.5c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5V31l3.7-4.5c1.7-2 4.7-2.3 6.7-.6 1.8 1.5 2.3 4.1 1 6.1L48 45c-3.6 5.5-9.8 9-16.4 9H29c-3.5 0-6.8-1.8-9-5Z" fill="white"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong style="color:white;">Elite Cleaning Services</strong>
+          <span style="color:rgba(255,255,255,.55);">White-glove deep cleaning</span>
+        </span>
+      </div>
+
+      <p>© <span id="year"></span> Elite Cleaning Services. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".mobile-toggle");
+    const nav = document.querySelector("nav");
+
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", isOpen);
+      toggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
